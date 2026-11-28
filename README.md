@@ -1,257 +1,400 @@
-# CalcPulse — Modern Responsive Calculator & Scientific Engineering Workstation
+# 🧮 CalcPulse
 
-CalcPulse is an ultra-modern, responsive, glassmorphic workstation application built with **React 19**, **Vite 8**, **Express 5**, and **Vanilla CSS**. Designed with rich aesthetics, sleek theme modes, direct workspace access, interactive calculation history tape, financial engineering, 2D function graphing, calculus lab, base-N programmer modes, matrix studio, and complex/physics tools.
+<p align="center">
+  <img src="./public/favicon.svg" alt="CalcPulse Logo" width="80" height="80" />
+</p>
+
+<h3 align="center">Next-Generation Responsive Calculator & Scientific Engineering Workstation</h3>
+
+<p align="center">
+  An ultra-modern, glassmorphic computing suite engineered with <b>React 19</b>, <b>Vite 8</b>, <b>Express 5</b>, and <b>Vanilla CSS</b>. Designed for mathematicians, engineers, programmers, students, and financial analysts.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-8.3-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+  <img src="https://img.shields.io/badge/Express-5.2-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express 5" />
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/Render-Deployable-46E3B7?style=for-the-badge&logo=render&logoColor=white" alt="Render" />
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" />
+</p>
 
 ---
 
-## 🏗️ Architecture & Production Design
+## 📑 Table of Contents
 
-CalcPulse is architected for clean local development and unified single-service cloud production deployment (such as Render Web Services):
+- [Overview](#-overview)
+- [Workspace Modules & Feature Tour](#-workspace-modules--feature-tour)
+  - [1. Core & Scientific Keypad](#1-core--scientific-keypad)
+  - [2. Multi-Theme Design System](#2-multi-theme-design-system)
+  - [3. Programmer Mode & 32-Bit Bitboard](#3-programmer-mode--32-bit-bitboard)
+  - [4. Multi-Category Unit & Currency Converter](#4-multi-category-unit--currency-converter)
+  - [5. Financial & Investment Calculator](#5-financial--investment-calculator)
+  - [6. 2D Interactive Function Grapher](#6-2d-interactive-function-grapher)
+  - [7. Matrix Studio & Linear Systems](#7-matrix-studio--linear-systems)
+  - [8. Calculus & Numerical Quadrature Lab](#8-calculus--numerical-quadrature-lab)
+  - [9. Complex Numbers & Classical Physics Lab](#9-complex-numbers--classical-physics-lab)
+  - [10. Tape History & Quick Statistics](#10-tape-history--quick-statistics)
+- [Keyboard Shortcuts](#-keyboard-shortcuts)
+- [System Architecture](#-system-architecture)
+- [REST API Reference](#-rest-api-reference)
+- [Security & Mathematical Hardening](#-security--mathematical-hardening)
+- [Repository Structure](#-repository-structure)
+- [Prerequisites & Getting Started](#-prerequisites--getting-started)
+- [Automated Testing & Verification](#-automated-testing--verification)
+- [Production Deployment on Render](#-production-deployment-on-render)
+- [Troubleshooting & FAQ](#-troubleshooting--faq)
+- [License](#-license)
 
-- **Unified Single Web Service**: In production, the Express 5 backend server directly serves both the compiled static React 19 frontend assets from `dist/` and the backend REST API endpoints under `/api`.
-- **API Precedence & Routing**: All API routes are evaluated first. Any unknown `/api/*` route immediately returns a structured JSON 404 response. Valid client-side Single Page Application (SPA) routes fallback to `index.html` without intercepting API calls or static assets.
-- **Port & Host Binding**: Express binds dynamically to `process.env.PORT` (or default `5001`) on `0.0.0.0` as required by Render, container runtimes, and Linux web hosts.
-- **Local Development**: Vite proxies `/api` calls to `http://localhost:5001`, allowing hot module reloading for the frontend during development while communicating with the backend.
+---
+
+## 🌟 Overview
+
+**CalcPulse** is an all-in-one scientific computing workstation that eliminates the gap between handheld desktop calculators and mathematical software suites. Built entirely with pure CSS glassmorphism, native Web Audio feedback, zero heavyweight UI frameworks, and robust Express backend integration, it serves as a lightweight, lightning-fast workstation for everyday calculations and advanced scientific modeling.
+
+### Core Highlights:
+- **Zero-Barrier Direct Launch**: Instant access to all 7 workspaces without mandatory login gates.
+- **Unified Single-Service Runtime**: Single Render Node.js instance serves the optimized client bundle and API simultaneously.
+- **Physical Keyboard Acceleration**: Full binding to hardware numeric keypads and hotkeys.
+- **Native Synthesized Audio**: Tactile click feedback generated via the **Web Audio API** with zero external audio assets.
+- **Dual Persistence**: Calculation tape synchronized across local browser `localStorage` and Express backend API.
+
+---
+
+## 🚀 Workspace Modules & Feature Tour
+
+### 1. Core & Scientific Keypad
+- **Standard & Scientific Modes**: Instant toggle to unlock radicals ($\sqrt{x}, \sqrt[3]{x}$), powers ($x^2, x^3, x^y$), reciprocals ($1/x$), factorials ($n!$), and mathematical constants ($\pi, e$).
+- **Trigonometric Precision**: Switch between **Degrees (DEG)** and **Radians (RAD)** with trigonometric ($\sin, \cos, \tan$) and logarithmic ($\ln, \log_{10}$) evaluations.
+- **Hardware Memory Engine**: Hardware-style `MC` (Clear), `MR` (Recall), `M+` (Add), `M-` (Subtract), and `MS` (Store) with active `M` badge indicator.
+- **Auto-Scaling Typography**: Input display dynamically adjusts font sizes to prevent number clipping on overflow.
+
+### 2. Multi-Theme Design System
+Four ultra-modern, luminous glassmorphic aesthetics switchable in one click:
+- **Aurora Dark** *(Default)*: Ambient indigo, magenta, and cosmic blue glow over obsidian glass.
+- **Cyber Neon**: High-contrast electric cyan and fluorescent pink terminal vibes.
+- **Slate Dark**: Minimalist dark gunmetal palette tuned for focus and low eye fatigue.
+- **Frost White**: Luminous frosted glass with pastel glows and crisp typography.
+
+### 3. Programmer Mode & 32-Bit Bitboard
+- **Synchronized 4-Base Displays**: Live simultaneous conversions in **HEX** (Hexadecimal), **DEC** (Decimal), **OCT** (Octal), and **BIN** (Binary formatted in 4-bit nibbles).
+- **Interactive 32-Bit Bitboard**: Click any individual bit cell ($31 \dots 0$) to toggle binary states with real-time decimal and hex re-evaluations.
+- **Word Width Engine**: Native integer bit-masking across **QWORD (64-bit)**, **DWORD (32-bit)**, **WORD (16-bit)**, and **BYTE (8-bit)**.
+- **Bitwise Operations**: Dedicated operations for `AND (&)`, `OR (|)`, `XOR (^)`, `NOT (~)`, `Lsh (<<)`, `Rsh (>>)`, and `MOD (%)`.
+
+### 4. Multi-Category Unit & Currency Converter
+- **6 Essential Categories**:
+  - 💱 **Currency**: Live baseline rates for USD, EUR, GBP, JPY, INR, CAD, AUD, CHF, and CNY.
+  - 📏 **Length**: km, m, cm, mm, miles, yards, feet, inches.
+  - ⚖️ **Mass & Weight**: Metric tons, kg, g, mg, pounds, ounces.
+  - 🌡️ **Temperature**: Celsius (°C), Fahrenheit (°F), Kelvin (K).
+  - 💾 **Digital Storage**: Bytes, KB, MB, GB, TB, PB.
+  - ⏱️ **Time**: Milliseconds, seconds, minutes, hours, days, weeks.
+- **1-Click Swap & Transfer**: Bidirectional unit swap button (⇄) and "Send to Calculator" integration.
+
+### 5. Financial & Investment Calculator
+- **Loan & EMI Calculator**: Computes Monthly EMI, Total Interest, and Total Payable with interactive Principal vs Interest visual progress meters. Safely handles zero-interest loans.
+- **Compound Interest & Wealth SIP**: Computes future values for lump-sum deposits and recurring monthly investments over arbitrary tenures and compounding frequencies.
+- **Tip & Bill Splitter**: Calculates custom tip percentages, per-person contributions, and bill breakdowns.
+
+### 6. 2D Interactive Function Grapher
+- **High-DPI Cartesian Canvas**: Real-time rendering with adaptive grid lines, axis numbering, and neon curve illumination.
+- **Hardened Math Evaluator**: Token-whitelisted mathematical parser preventing script injection while supporting trigonometric, polynomial, radical, exponential, and rational curves.
+- **Crosshair Inspection & View Controls**: Interactive hover crosshair with $(x, f(x))$ coordinate pill, pan/drag navigation, zoom in/out, and origin reset.
+
+### 7. Matrix Studio & Linear Systems
+- **Dynamic Matrix Grids**: Dimension matrices up to $4 \times 4$ with bracket styling.
+- **Linear Algebra Suite**: Matrix addition, subtraction, multiplication, scalar scaling, transpose ($A^T$), trace ($\operatorname{tr}(A)$), determinant ($\det(A)$), and Gauss-Jordan inversion ($A^{-1}$).
+- **Equation Solvers**:
+  - Quadratic equations ($ax^2 + bx + c = 0$) with real and complex conjugate roots ($u \pm vi$) and vertex coordinates.
+  - Cubic equations ($ax^3 + bx^2 + cx + d = 0$) via Cardano's analytical method.
+  - $2 \times 2$ and $3 \times 3$ linear systems using Cramer's rule and Gaussian elimination.
+
+### 8. Calculus & Numerical Quadrature Lab
+- **Numerical Definite Integration**: Simpson's 1/3 rule, Trapezoidal rule, and Midpoint rule with dynamic SVG Riemann area visualization.
+- **Differential & Curvature Engine**: Central finite difference 5-point stencil for $f'(x_0)$ and $f''(x_0)$, concavity detection, tangent/normal line equations, and osculating circle radius.
+- **Root Finding Engine**: Newton-Raphson and Bisection methods with step-by-step convergence tables.
+
+### 9. Complex Numbers & Classical Physics Lab
+- **Complex Plane & Argand Vectors**: Rectangular ($a + bi$) and polar ($r \angle \theta^\circ$) representations, complex arithmetic, powers, and roots with SVG vector plot.
+- **2D/3D Geometry**: Surface area and volume calculators for planar polygons, circles, ellipses, spheres, cylinders, cones, toruses, and pyramids.
+- **Physics Modeling**: Ballistic projectile motion (with Earth, Moon, Mars, Jupiter gravity presets), kinetic/potential energy, relativistic Lorentz factor ($\gamma$), Ohm's law, and LC resonant frequency.
+
+### 10. Tape History & Quick Statistics
+- **Live Search & Tape Filter**: Instant filtering across stored mathematical expressions and results.
+- **Descriptive Statistics**: Automatic computation of Count ($N$), Sum ($\Sigma$), Mean ($\mu$), Minimum, and Maximum for calculation sessions.
+- **Export Capabilities**: 1-click CSV spreadsheet export or formatted plain-text copy to clipboard.
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut Key | Action | Context |
+| :--- | :--- | :--- |
+| `0` – `9` | Input Digits | Keypad |
+| `.` | Input Decimal Point | Keypad |
+| `+`, `-`, `*`, `/` | Arithmetic Operators (`+`, `-`, `×`, `÷`) | Standard / Scientific |
+| `Enter` or `=` | Calculate Result | All modes |
+| `Backspace` | Delete previous character | Display editing |
+| `Escape` | All Clear (AC) | Keypad |
+| `%` | Calculate Percentage | Standard / Scientific |
+| `A` – `F` | Hexadecimal Digit Input | Programmer (HEX mode) |
+| `&`, `\|`, `^`, `~` | Bitwise AND, OR, XOR, NOT | Programmer |
+
+---
+
+## 🏛️ System Architecture
+
+CalcPulse utilizes a **unified single-service cloud architecture**. A single Node.js process hosts the Express 5 backend API and serves the production-compiled React 19 static bundle from `dist/`:
 
 ```
                            +---------------------------+
-                           |    Client Browser         |
+                           |    Client Web Browser     |
                            +-------------+-------------+
                                          |
-                       Same-Origin HTTP / HTTPS Requests
+                       Same-Origin HTTPS / HTTP Requests
                                          |
                                          v
                      +---------------------------------------+
                      |  Render Node.js Web Service (Express) |
-                     |         Port: $PORT, Bind: 0.0.0.0    |
+                     |         Host: 0.0.0.0, Port: $PORT    |
                      +-------------------+-------------------+
                                          |
                 +------------------------+------------------------+
                 |                                                 |
                 v                                                 v
-      /api/* Routes                                        Static Assets / SPA
-  - /api/health                                            - /assets/* (JS, CSS)
-  - /api/history (Tape)                                    - /favicon.svg, /icons.svg
-  - /api/converter/rates                                   - Fallback: index.html
-  - /api/financial/* (EMI, Compound)
-  - /api/matrix/analyze
-  - /api/equations/quadratic
-  - Unmatched /api/* -> JSON 404
+      /api/* REST Endpoints                              Static Assets & SPA
+  - GET  /api/health                                    - Static: /assets/*
+  - GET  /api/history                                   - Static: /favicon.svg, /icons.svg
+  - POST /api/history                                   - Assets 404: Unmatched /assets/*
+  - DELETE /api/history/:id                             - SPA Fallback: dist/index.html
+  - DELETE /api/history
+  - GET  /api/converter/rates
+  - POST /api/financial/emi
+  - POST /api/financial/compound
+  - POST /api/matrix/analyze
+  - POST /api/equations/quadratic
+  - Unmatched /api/* ──► JSON 404
+```
+
+### Key Architectural Safeguards:
+1. **API Precedence**: All `/api/*` endpoints are registered before static file handlers.
+2. **Explicit JSON 404s**: Unmatched `/api/*` calls return JSON 404 responses instead of leaking HTML fallbacks.
+3. **Asset Isolation**: Unmatched `/assets/*` requests return 404 JSON, preventing missing JS/CSS bundles from serving `index.html`.
+4. **Dynamic Port Binding**: The server binds to `0.0.0.0` and reads `process.env.PORT` dynamically, allowing cloud providers like Render to route ingress traffic without port conflicts.
+
+---
+
+## 📡 REST API Reference
+
+### 1. Health Check
+* **Endpoint**: `GET /api/health`
+* **Response**:
+```json
+{
+  "status": "ok",
+  "service": "calcpulse",
+  "uptime": 248,
+  "timestamp": "2026-11-28T17:40:00.000Z",
+  "environment": "production"
+}
+```
+
+### 2. Calculation Tape History
+* **GET `/api/history`**: Returns array of recent calculation records.
+* **POST `/api/history`**: Appends an expression and result to the calculation tape.
+  * **Payload**: `{"expression": "125 * 8", "result": "1000", "timestamp": "10:30:00 AM"}`
+  * **Response**: `201 Created` with saved `{ success: true, entry: { id, expression, result, timestamp } }`
+* **DELETE `/api/history/:id`**: Removes a single calculation record by ID.
+* **DELETE `/api/history`**: Clears the entire calculation tape.
+
+### 3. Currency Conversion Rates
+* **Endpoint**: `GET /api/converter/rates`
+* **Response**: Baseline conversion rates pegged against `USD`.
+
+### 4. Financial Calculations
+* **POST `/api/financial/emi`**:
+  * **Payload**: `{"principal": 250000, "annualRate": 6.5, "tenureMonths": 240}`
+  * **Response**: `{"success": true, "monthlyEmi": 1863.93, "totalInterest": 197343.20, "totalPayable": 447343.20, "principalRatio": 55.9, "interestRatio": 44.1}`
+* **POST `/api/financial/compound`**:
+  * **Payload**: `{"initialDeposit": 10000, "monthlyDeposit": 500, "annualRate": 8.5, "years": 10, "frequency": 12}`
+  * **Response**: `{"success": true, "futureValue": 120144.50, "totalInvested": 70000.00, "totalInterest": 50144.50, "wealthRatio": 41.7}`
+
+### 5. Linear Algebra & Equations
+* **POST `/api/matrix/analyze`**:
+  * **Payload**: `{"matrix": [[1, 2], [3, 4]]}`
+  * **Response**: `{"success": true, "order": "2x2", "trace": 5, "determinant": -2, "isSingular": false}`
+* **POST `/api/equations/quadratic`**:
+  * **Payload**: `{"a": 1, "b": -5, "c": 6}`
+  * **Response**: `{"success": true, "discriminant": 1, "type": "two_real", "roots": [3, 2], "vertex": {"x": 2.5, "y": -0.25}}`
+
+---
+
+## 🛡️ Security & Mathematical Hardening
+
+- **Dynamic Math Parser Token Whitelisting**: The graphing and calculus evaluators extract all word tokens and validate them against an approved mathematical identifier set (`sin`, `cos`, `tan`, `sqrt`, `exp`, `log`, `pi`, `e`, etc.). Dangerous JavaScript primitives (`constructor`, `__proto__`, `window`, `document`, `eval`, `Function`, `process`) are blocked before execution.
+- **Payload Size Limiting**: `express.json({ limit: '100kb' })` prevents oversized request denial-of-service attacks.
+- **Production-Safe Error Handling**: Error middleware suppresses stack traces and internal paths in production mode.
+- **Precision Validation**: Computations explicitly check `Number.isFinite()` and protect against division by zero, non-invertible singular matrices, and negative logarithms.
+
+---
+
+## 📂 Repository Structure
+
+```text
+calculator/
+├── dist/                     # Production build output (generated by vite build)
+│   ├── assets/               # Bundled & minified JS and CSS
+│   ├── favicon.svg
+│   └── index.html
+├── public/                   # Public static assets
+│   ├── favicon.svg
+│   └── icons.svg
+├── server/                   # Backend Express server
+│   └── index.js              # API routes, static asset serving, and port binding
+├── src/                      # Frontend React 19 source
+│   ├── components/           # Calculator modules and workspaces
+│   │   ├── Calculator.jsx          # Core & Programmer calculator
+│   │   ├── CalculusLab.jsx         # Numerical integration & derivatives
+│   │   ├── ComplexPhysicsLab.jsx   # Complex numbers & physics lab
+│   │   ├── FinancialCalculator.jsx # Loan, compound interest & tip tools
+│   │   ├── FunctionGrapher.jsx     # 2D Cartesian canvas plotter
+│   │   ├── HistoryDrawer.jsx       # Calculation tape drawer
+│   │   ├── MatrixAlgebra.jsx       # Matrix studio & polynomial solver
+│   │   ├── Navbar.jsx              # Navigation, sound & theme switcher
+│   │   └── UnitConverter.jsx       # Multi-category unit converter
+│   ├── utils/
+│   │   └── audio.js          # Web Audio API sound synthesis
+│   ├── App.jsx               # Application root state & tape persistence
+│   ├── index.css             # Glassmorphic themes & global tokens
+│   └── main.jsx              # Vite React entry point
+├── test/                     # Automated test suites
+│   ├── api.test.js           # API endpoints & SPA route tests
+│   ├── integrity.test.js     # Build assets & secret leak scans
+│   ├── math.test.js          # Mathematical accuracy & security checks
+│   └── smoke.js              # Production server startup & HTTP smoke tests
+├── index.html                # HTML entry point
+├── package.json              # Dependencies, scripts, and engine requirements
+├── package-lock.json         # Audited dependency lockfile
+├── render.yaml               # Render Infrastructure-as-Code Blueprint
+└── vite.config.js            # Vite configuration with /api development proxy
 ```
 
 ---
 
-## ✨ Verified Features
+## 💻 Prerequisites & Getting Started
 
-### 1. ⚡ Direct Workspace Access & Streamlined Architecture
-- **Instant Workspace Launch**: Direct entry into calculations without sign-in barriers.
-- **Unified Calculation Tape**: Automatic sync with backend tape history and local persistence.
-- **Multi-Theme Customization**: 1-click cycling across all 4 glassmorphic themes (Aurora Dark, Cyber Neon, Slate Dark, Frost White).
-- **Tactile Audio Engine**: Synthesized mechanical click feedback powered by the **Web Audio API** (zero external audio files).
+### Prerequisites
+- **Node.js**: `>=20.0.0` (LTS 20.x, 22.x, or 24.x recommended)
+- **npm**: `v10+` or `v11+`
 
-### 2. 🧮 Core Calculator Workspace
-- **Responsive Layout**: Designed for mobile screens, tablets, and wide monitors.
-- **Standard & Scientific Modes**: Instant switch to access square root (`√`), power (`xʸ`), square (`x²`), reciprocal (`1/x`), and constant (`π`).
-- **Physical Keyboard Shortcuts**:
-  - `0 - 9`: Number input
-  - `.`: Decimal point
-  - `+`, `-`, `*`, `/`: Binary arithmetic operations
-  - `Enter` or `=`: Calculate result
-  - `Backspace`: Delete previous digit
-  - `Escape`: Clear all (AC)
-  - `%`: Percentage calculation
-- **Auto-Scaling Typography**: Dynamic font adjustment preventing display truncation.
-- **Clipboard Integration**: 1-click copy with floating toast alerts.
-
-### 3. 🔬 Advanced Scientific & Memory Suite
-- **Hardware Memory Engine**: `MC`, `MR`, `M+`, `M-`, and `MS` with active `M` memory pill badge.
-- **Trigonometry**: Angle switcher between `DEG` (Degrees) and `RAD` (Radians) with precision `sin`, `cos`, and `tan`.
-- **Extended Math**: Natural log (`ln`), base-10 log (`log`), exponential (`eˣ`, `10ˣ`), powers & roots (`x²`, `x³`, `xʸ`, `√x`, `∛x`, `1/x`), factorial (`n!`), absolute value (`|x|`), constants (`π`, `e`), and random generator (`rand`).
-
-### 4. 🔄 Multi-Category Unit & Currency Converter
-- **6 Categories**: Currency (USD, EUR, GBP, JPY, INR, CAD, AUD, CHF, CNY), Length, Mass/Weight, Temperature, Digital Storage, and Time.
-- **Bidirectional Unit Swap**: 1-click swap button (⇄) with tactile feedback.
-- **Send to Calculator**: Instantly transfer converted figures directly into the calculator display.
-
-### 5. 💻 Programmer / Base-N Calculator & Interactive Bitboard
-- **Simultaneous 4-Base Readouts**: Synchronized displays for **HEX**, **DEC**, **OCT**, and **BIN** (formatted in 4-bit nibbles).
-- **Interactive 32-Bit Bitboard**: Click any individual bit cell ($31 \dots 0$) to toggle binary states with instant value updates.
-- **Word Width Engine**: **QWORD (64-bit)**, **DWORD (32-bit)**, **WORD (16-bit)**, and **BYTE (8-bit)** with bitwise masking.
-- **Bitwise Suite**: `AND (&)`, `OR (|)`, `XOR (^)`, `NOT (~)`, `Lsh (<<)`, `Rsh (>>)`, and `MOD (%)`.
-
-### 6. 💰 Financial & Investment Suite
-- **Loan & EMI Calculator**: Computes Monthly EMI, Total Interest, and Total Payable with interactive Principal vs Interest meters. Zero-interest and variable interest rates supported safely.
-- **Compound Interest & Wealth SIP**: Projections for initial deposits, monthly contributions, annual return rates, and compounding frequencies.
-- **Tip & Bill Splitter**: Quick tip percentages (10%, 15%, 18%, 20%, 25%, custom) and guest counter stepper.
-- **Send to Calculator**: 1-click transfer button transports calculated figures directly into the main calculator.
-
-### 7. 📈 Interactive 2D Function Grapher & Plotter
-- **Cartesian Canvas Engine**: High-DPI 2D canvas with grid lines, numeric axis markers, and neon curve glowing.
-- **Hardened Math Evaluator**: Token-whitelisted mathematical parser preventing arbitrary script execution while supporting trigonometric, polynomial, radical, exponential, and rational curves.
-- **Coordinate Crosshair Inspection**: Real-time cursor tracker with coordinate badge displays exact $(x, f(x))$ values.
-- **Interactive View Controls**: Pan and drag navigation, Zoom In (`+`), Zoom Out (`-`), and origin reset controls.
-
-### 8. 📜 Calculation Tape & History Engine
-- **Live Search**: Instant text filtering for mathematical expressions and results.
-- **Single Item Deletion**: Delete individual entries directly from the drawer tape.
-- **Quick Numerical Statistics**: Live computation of Count ($N$), Sum ($\Sigma$), Mean ($\mu$), Min, and Max across the calculation session.
-- **CSV & Tape Export**: Export full calculation tape to CSV spreadsheet or copy formatted text tape.
-
-### 9. 📐 Matrix Studio & Linear Algebra Engine
-- **Dynamic Matrix Grids**: Configurable dimensions for Matrix A and Matrix B (from $1\times 1$ up to $4\times 4$).
-- **Matrix Operations**: Matrix addition ($A + B$), subtraction ($A - B$), matrix multiplication ($A \times B$), and scalar multiplication ($k \cdot A$).
-- **Unary Transformations**: Determinant ($\det(A)$), Inverse ($A^{-1}$), Transpose ($A^T$), and Trace ($\operatorname{tr}(A)$) with singularity protection.
-
-### 10. 🧮 Polynomial & Linear Systems Equation Solver
-- **Quadratic Equations ($ax^2 + bx + c = 0$)**: Instant discriminant ($\Delta = b^2 - 4ac$), real distinct roots, repeated root, or complex conjugate roots ($u \pm vi$), along with parabola vertex $(h, k)$.
-- **Cubic Equations ($ax^3 + bx^2 + cx + d = 0$)**: Solves all three roots (real and complex) using Cardano's analytical method.
-- **$2 \times 2$ & $3 \times 3$ Linear System Solvers**: Solves multi-variable systems in $(x, y)$ and $(x, y, z)$ using Cramer's rule and Gaussian elimination with singularity detection.
-
-### 11. 📊 Statistical Analysis & Linear Regression Lab
-- **Descriptive Statistics**: Sample count ($n$), sum ($\Sigma x$), mean ($\mu$), median, mode, standard deviations ($s, \sigma$), variance ($s^2, \sigma^2$), range, quartiles ($Q_1, Q_3$), and IQR.
-- **Bivariate Linear Regression**: Evaluates $(x, y)$ coordinate pairs, determines best-fit equation ($y = mx + c$), Pearson correlation ($r$), and coefficient of determination ($R^2$).
-
-### 12. ♾️ Calculus & Numerical Quadrature Suite
-- **Numerical Definite Integration ($\int_a^b f(x)\,dx$)**: Simpson's 1/3 Rule, Trapezoidal Rule, Midpoint Rule, and dynamic SVG Riemann visualizer.
-- **Differential & Curvature Engine**: Central finite difference 5-point stencil for $f'(x_0)$ and $f''(x_0)$, concavity detection, tangent/normal lines, and curvature radius.
-- **Numerical Root Finding Suite**: Newton-Raphson method and Bisection bracket method with convergence trace tables.
-
-### 13. 🧭 Complex Numbers & Argand Vector Plane
-- **Dual Representation**: Rectangular ($a + bi$) and polar ($r \angle \theta^\circ$).
-- **Complex Arithmetic**: Addition, subtraction, multiplication, division, powers, and roots.
-- **Interactive Argand Vector Plane (SVG)**: Visual coordinate canvas displaying real ($Re$) and imaginary ($Im$) axes and glowing directional vectors.
-
-### 14. 📐 Spatial Geometry & Classical/Relativistic Physics Lab
-- **2D Planar Shapes**: Circle, Ellipse, Triangle, Trapezoid, and Regular $n$-sided polygon.
-- **3D Spatial Solids**: Sphere, Cylinder, Cone, Torus, Cuboid, and Square Pyramid.
-- **Ballistic Projectile Motion**: Trajectory flight time, maximum height, horizontal range, with presets for Earth, Moon, Mars, and Jupiter.
-- **Energy & Relativity**: Kinetic energy, potential energy, momentum, and Lorentz factor ($\gamma$).
-- **Wave & Circuit Analysis**: Ohm's Law and LC resonant frequency.
-
----
-
-## 📋 Prerequisites & Supported Node Version
-
-- **Node.js**: `>=20.0.0` (Recommended: Node 20 LTS, 22 LTS, or 24 Current)
-- **Package Manager**: `npm` (v10+ or v11+)
-
----
-
-## 🛠️ Local Development & Scripts
-
-### 1. Install dependencies
+### 1. Clone & Install
 ```bash
+git clone https://github.com/adityakaldhone09/calculator.git
+cd calculator
 npm ci
 ```
 
-### 2. Development Mode
-Run both frontend and backend concurrently in separate terminals or as background processes:
+### 2. Local Development Mode
+Run both frontend and backend in concurrent terminal windows:
 
 ```bash
-# Terminal 1: Backend API (runs on http://localhost:5001)
+# Terminal 1: Launch Backend API Server (runs on http://localhost:5001)
 npm run server
 
-# Terminal 2: Frontend Vite dev server (runs on http://localhost:5173 with proxy)
+# Terminal 2: Launch Vite Dev Server (runs on http://localhost:5173 with /api proxy)
 npm run dev
 ```
 
-### 3. Build & Production Verification
+Visit `http://localhost:5173` in your browser.
+
+### 3. Production Build & Local Preview
 ```bash
 # Compile React frontend into dist/
 npm run build
 
-# Start production Express server (serves frontend + API)
+# Start production server (serves dist/ and /api on port 10000 or $PORT)
 npm start
 ```
 
-### 4. Linting & Automated Tests
-```bash
-# Code quality check via oxlint
-npm run lint
+Visit `http://localhost:10000` in your browser.
 
-# Automated test suite (API endpoints, math engine, security checks)
+---
+
+## 🧪 Automated Testing & Verification
+
+CalcPulse uses Node.js's native test runner (`node:test`) for zero-dependency, high-speed execution:
+
+```bash
+# Run all automated test suites (API, Math, Integrity, and Smoke tests)
 npm test
 
-# Full production server startup & HTTP smoke test
+# Run code quality linting via oxlint
+npm run lint
+
+# Run dedicated production server startup and HTTP smoke test
 node test/smoke.js
 ```
 
----
-
-## ⚙️ Environment Variables Reference
-
-| Variable | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `PORT` | Number | `5001` (Dev) / `10000` (Render) | Server port. Automatically injected by Render Web Services. |
-| `NODE_ENV` | String | `'development'` | Environment mode (`'production'` or `'development'`). |
-| `CORS_ORIGIN` | String | `undefined` | Optional comma-separated allowed CORS origins (e.g. `https://example.com`). If not set in production, same-origin requests are permitted. |
+### Verified Test Coverage:
+* `test/api.test.js`: Health endpoint, calculation CRUD, conversion rates, EMI, compound interest, matrices, quadratics, unknown route 404s, and SPA fallback.
+* `test/math.test.js`: Mathematical formulas and security injection blocking (`constructor`, `__proto__`, `window`, `eval`).
+* `test/integrity.test.js`: Validates `dist/` bundles, component imports, and verifies no committed secrets exist.
+* `test/smoke.js`: Boots the server on a simulated port, tests HTTP responses, and terminates cleanly.
 
 ---
 
-## 🚀 Render Deployment Guide
+## ☁️ Production Deployment on Render
 
-### Method A: Blueprint Deployment using `render.yaml` (Recommended)
+### Deploy via Render Blueprint (Recommended)
 
-1. Push your repository to GitHub.
+1. Push your changes to GitHub.
 2. In the [Render Dashboard](https://dashboard.render.com), click **New +** -> **Blueprint**.
-3. Select your repository.
-4. Render detects `render.yaml` and sets up the Web Service:
+3. Connect your repository.
+4. Render automatically reads [`render.yaml`](file:///Users/adityak/Projects/calculator/render.yaml):
    - **Environment**: Node.js
    - **Build Command**: `npm ci && npm run build`
    - **Start Command**: `npm start`
    - **Health Check Path**: `/api/health`
-5. Click **Apply**. Render will automatically build the assets and start the application.
+5. Click **Apply** to deploy.
 
-### Method B: Manual Web Service Setup on Render
-
-1. Log in to [Render Dashboard](https://dashboard.render.com).
-2. Click **New +** -> **Web Service**.
-3. Connect your GitHub repository.
-4. Set the configuration:
-   - **Name**: `calcpulse`
-   - **Runtime**: `Node`
-   - **Branch**: `main`
-   - **Region**: Oregon (or preferred region)
-   - **Build Command**: `npm ci && npm run build`
-   - **Start Command**: `npm start`
-   - **Instance Type**: `Free`
-5. Under **Advanced Settings**:
-   - Add Environment Variable: `NODE_ENV` = `production`
-   - Set **Health Check Path**: `/api/health`
-   - Set **Auto-Deploy**: `Yes`
-6. Click **Create Web Service**.
+### Manual Web Service Configuration
+If setting up manually in the Render dashboard:
+* **Runtime**: `Node`
+* **Root Directory**: *(Leave empty)*
+* **Build Command**: `npm ci && npm run build`
+* **Start Command**: `npm start`
+* **Advanced Settings**:
+  * **Environment Variables**: `NODE_ENV` = `production`
+  * **Health Check Path**: `/api/health`
 
 ---
 
-## 🏥 Health Check Endpoint & Troubleshooting
+## ❓ Troubleshooting & FAQ
 
-### Health Check
-- **Endpoint**: `GET /api/health`
-- **Response Format**:
-  ```json
-  {
-    "status": "ok",
-    "service": "calcpulse",
-    "uptime": 124,
-    "timestamp": "2026-10-28T19:15:00.000Z",
-    "environment": "production"
-  }
-  ```
+<details>
+<summary><b>Why did my Render deploy fail with <code>vite: not found</code>?</b></summary>
+<p>
+This occurs if the <b>Start Command</b> is accidentally set to <code>npm ci && npm run build</code> instead of <code>npm start</code>. In production containers, <code>NODE_ENV=production</code> causes <code>npm ci</code> to skip <code>devDependencies</code>, pruning Vite. Always ensure the Start Command is set to <code>npm start</code>.
+</p>
+</details>
 
-### Common Issues & Troubleshooting
-1. **Port Binding / Web Service timeout on Render**:
-   - CalcPulse binds to `0.0.0.0` and listens on `process.env.PORT` dynamically. Ensure the start command is `npm start`.
-2. **Missing Frontend Build (`CalcPulse client build not found`)**:
-   - Ensure your build command includes `npm run build` (`npm ci && npm run build`).
-3. **CORS issues on custom domains**:
-   - If hosting the API on a separate domain from the frontend, supply `CORS_ORIGIN=https://myfrontend.com` in your service environment variables.
+<details>
+<summary><b>How does calculation tape history persist across deploys?</b></summary>
+<p>
+Calculation history is stored in an in-memory buffer on the backend and synchronized with browser <code>localStorage</code> on the client. For multi-instance horizontal scaling or permanent multi-year persistence across cold container restarts, attach a managed PostgreSQL or Redis instance.
+</p>
+</details>
+
+<details>
+<summary><b>How do I enable CORS for an external frontend?</b></summary>
+<p>
+Supply the <code>CORS_ORIGIN</code> environment variable (e.g. <code>CORS_ORIGIN=https://mycalc.com</code>). When unset in production, same-origin requests are permitted by default.
+</p>
+</details>
 
 ---
 
-## 💾 Data Persistence & Scaling Considerations
+## 📄 License
 
-The calculation history tape is currently managed in an in-memory server store capped at the last 50 calculations, synchronized with the browser client state and `localStorage`.
-
-- **Current Behavior**: Calculation entries persist across client reloads and can be cleared or deleted item-by-item.
-- **Production Ephemeral Container Note**: In Render Free tier or container restarts/scale-to-zero cycles, in-memory backend history resets to seed data. Local browser client tape is preserved in `localStorage`.
-- **Scaling Recommendation**: For multi-instance horizontal scaling or durable long-term storage across server deployments, connect a managed persistent store such as a Render PostgreSQL database or Redis instance without relying on local ephemeral disk files.
+This project is licensed under the [MIT License](LICENSE).
